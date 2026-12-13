@@ -68,8 +68,9 @@ AVX-512 VBMI, AVX2 and AArch64 NEON accelerate conversion. VBMI uses masked
 loads/stores for partial vectors; scalar code handles the final incomplete quantum.
 On x86-64, a cached `core::arch` CPUID/XGETBV check establishes CPU and OS support,
 including opmask and ZMM state before selecting AVX-512.
-SGX, bare-metal/UEFI, and 32-bit x86 use compile-time features. AArch64 uses NEON only when enabled
-by the target. Other targets use scalar code. No API requires `unsafe`.
+SGX, UEFI, and hosted 32-bit x86 use compile-time features. Bare-metal x86
+(`target_os = "none"`) uses scalar code to respect the target ABI. AArch64 uses NEON
+only when enabled by the target. Other targets use scalar code. No API requires `unsafe`.
 
 `force-scalar`, `reference`, `no-avx512`, `no-runtime-detect`, and `no-short-path` are verification
 and benchmark controls. `reference` retains the simple scalar implementation.
