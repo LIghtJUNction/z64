@@ -123,7 +123,7 @@ class SummaryProvenance(unittest.TestCase):
             manifest.pop("paired_baseline_implementation")
             previous = None
         competitors = ["base64-scalar-0.23.1", "base64-vector-0.23.1",
-                       "base64-simd-0.8.0", "base64-turbo-0.6.0", "encodify-1.0.2"]
+                       "base64-simd-0.8.0", "base64-turbo-0.6.0", "encodify-1.0.3"]
         builds = ["generic", "native", "scalar", "reference", "compiletime-native", "no-short-path"]
         if schema >= 2:
             builds.append("no-avx512")

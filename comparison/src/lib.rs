@@ -191,7 +191,7 @@ macro_rules! slice_codec {
 slice_codec!(Base64Scalar, "base64-scalar-0.23.1");
 slice_codec!(Base64Vector, "base64-vector-0.23.1");
 slice_codec!(Base64Turbo, "base64-turbo-0.6.0");
-slice_codec!(Encodify, "encodify-1.0.2");
+slice_codec!(Encodify, "encodify-1.0.3");
 
 impl Codec for Base64Simd {
     fn name(&self) -> &'static str {

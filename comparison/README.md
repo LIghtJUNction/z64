@@ -2,14 +2,14 @@
 
 This separate Cargo workspace is unpublished and excluded from the `z64` package.
 It compares caller-provided output slices under the same strict RFC 4648 rules.
-The current baselines were checked against the crates.io sparse index on 2026-11-10:
+The locked baselines were verified against the crates.io sparse index on 2026-12-13; these are pinned comparison versions, not necessarily the newest releases:
 
 | Crate | Version | Engines measured |
 |---|---|---|
 | base64 | 0.23.1 | GeneralPurpose scalar and runtime-dispatched Simd |
 | base64-simd | 0.8.0 | Strict standard/URL-safe, padded/unpadded |
 | base64-turbo | 0.6.0 | Strict engines; all supported automatic SIMD paths |
-| encodify | 1.0.2 | Strict standard/URL-safe, padded/unpadded |
+| encodify | 1.0.3 | Strict standard/URL-safe, padded/unpadded |
 
 The [version check record](baseline-versions.json) preserves primary index URLs,
 HTTP dates, release timestamps and checksums for this baseline selection.
