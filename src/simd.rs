@@ -7,11 +7,17 @@
 //! assumed. An invalid vector is never stored.
 
 // Bare-metal x86 targets may forbid SSE/AVX in their ABI even for unused kernels.
-#[cfg(all(not(target_os = "none"), any(target_arch = "x86", target_arch = "x86_64")))]
+#[cfg(all(
+    not(target_os = "none"),
+    any(target_arch = "x86", target_arch = "x86_64")
+))]
 #[path = "simd/avx512.rs"]
 pub(crate) mod avx512;
 
-#[cfg(all(not(target_os = "none"), any(target_arch = "x86", target_arch = "x86_64")))]
+#[cfg(all(
+    not(target_os = "none"),
+    any(target_arch = "x86", target_arch = "x86_64")
+))]
 #[path = "simd/avx2.rs"]
 pub(crate) mod avx2;
 #[cfg(target_arch = "aarch64")]

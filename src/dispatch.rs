@@ -1,7 +1,10 @@
 //! Hosted x86-64 detection checks CPU features and OS register-state support.
 //! Other environments use only compile-target guarantees.
 
-#[cfg(all(not(target_os = "none"), any(target_arch = "x86", target_arch = "x86_64")))]
+#[cfg(all(
+    not(target_os = "none"),
+    any(target_arch = "x86", target_arch = "x86_64")
+))]
 #[inline]
 fn backend() -> u8 {
     if !cfg!(feature = "no-avx512")
@@ -197,7 +200,10 @@ pub(crate) fn encode(input: &[u8], output: &mut [u8], url: bool) -> usize {
     if !cfg!(feature = "no-short-path") && input.len() < minimum {
         return 0;
     }
-    #[cfg(all(not(target_os = "none"), any(target_arch = "x86", target_arch = "x86_64")))]
+    #[cfg(all(
+        not(target_os = "none"),
+        any(target_arch = "x86", target_arch = "x86_64")
+    ))]
     match backend() {
         // SAFETY: backend() establishes CPU/OS support or compile-target guarantees.
         3 => return unsafe { crate::simd::avx512::encode(input, output, url) },
@@ -223,7 +229,10 @@ pub(crate) fn decode(input: &[u8], output: &mut [u8], url: bool) -> Result<usize
     if !cfg!(feature = "no-short-path") && input.len() < minimum {
         return Ok(0);
     }
-    #[cfg(all(not(target_os = "none"), any(target_arch = "x86", target_arch = "x86_64")))]
+    #[cfg(all(
+        not(target_os = "none"),
+        any(target_arch = "x86", target_arch = "x86_64")
+    ))]
     match backend() {
         // SAFETY: backend() establishes CPU/OS support or compile-target guarantees.
         // A 32-character body fits one AVX2 block. It avoids VBMI's masked-tail

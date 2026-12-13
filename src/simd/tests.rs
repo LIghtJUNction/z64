@@ -100,7 +100,10 @@ fn check(encode: Encoder, decode: Decoder, enc_block: usize, dec_block: usize) {
     }
 }
 
-#[cfg(all(not(target_os = "none"), any(target_arch = "x86", target_arch = "x86_64")))]
+#[cfg(all(
+    not(target_os = "none"),
+    any(target_arch = "x86", target_arch = "x86_64")
+))]
 #[test]
 fn avx2_exact_slices_offsets_and_every_invalid_byte() {
     if std::is_x86_feature_detected!("avx2") {
