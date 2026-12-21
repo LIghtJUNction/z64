@@ -65,7 +65,7 @@ source = "git+https://github.com/LIghtJUNction/z64?rev=cda77a6bd866be19831decc42
 
 [[package]]
 name = "z64"
-version = "0.1.2"
+version = "0.1.3"
 
 [[package]]
 name = "z64-comparison"
@@ -76,5 +76,5 @@ dependencies = [
  "base64-turbo",
  "encodify",
  "z64 0.1.0",
- "z64 0.1.2",
+ "z64 0.1.3",
 ]

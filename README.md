@@ -6,7 +6,7 @@
 
 Strict RFC 4648 Base64 and Base64URL for caller-owned buffers. Always `no_std`,
 using only `core`: no dependencies, allocation, build script, or external runtime.
-Stable Rust; MSRV **1.89.0**. MIT licensed.
+Stable Rust; MSRV **1.99.1**, matching the manifest and CI. MIT licensed.
 
 ```rust
 use z64::{decode, encode, Mode};
