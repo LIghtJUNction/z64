@@ -4,7 +4,7 @@ z64 is a strict, dependency-free Rust Base64 library. Preserve accepted-input se
 
 ## Build and test
 
-Use Rust stable and the documented MSRV 1.89. From this repository root:
+Use Rust stable or the package MSRV **1.99.1**, as pinned by Cargo.toml, rust-toolchain.toml and CI. Rust 1.89 is historical context for stable AVX-512 intrinsics, not the current crate MSRV. From this repository root:
 
 ```sh
 cargo fmt --all -- --check
